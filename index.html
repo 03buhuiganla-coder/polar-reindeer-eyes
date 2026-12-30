@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#041521" />
+  <title>极地来信 · 北极驯鹿的冬日“眼”技</title>
+  <meta name="description" content="极地科普交互式 H5：揭秘北极驯鹿如何在极夜将眼睛从金绿变为深蓝，实现千倍夜视升级的进化奇迹。" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.0.18/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/iceberg@5.0.18/index.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Snow & Interaction FX Layer -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div id="fxLayer" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <!-- Persistent Top Bar -->
+    <header class="topbar" id="topbar">
+      <button class="brand-btn" id="brandBtn" type="button" aria-label="返回封面">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">极地来信</span>
+        <span class="brand-sub">REINDEER VISION</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="icon-pill" id="audioToggle" type="button" aria-label="开关极地氛围音" title="极地风雪氛围音">
+          <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="audio-label">音效</span>
+        </button>
+        <a class="source-pill" href="https://mp.weixin.qq.com/s?__biz=Mzg3ODcwNDM5Ng==&mid=2247497259&idx=1&sn=f5a9207c9ec8c44856f10c881eafa26f&scene=19#wechat_redirect" target="_blank" rel="noopener noreferrer">
+          科普来源 ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         VIEW 1: ATMOSPHERIC ENTRY GATE
+    ====================================================== -->
+    <section class="view active" id="view-gate" aria-label="封面入口">
+      <div class="gate-bg">
+        <img src="assets/cover-reindeer.jpg" alt="极夜微光中的北极驯鹿" class="gate-img" />
+        <div class="gate-aurora" aria-hidden="true"></div>
+        <div class="gate-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="gate-corners" aria-hidden="true">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+      </div>
+
+      <div class="gate-content">
+        <div class="gate-meta">
+          <span class="eyebrow">POLAR FIELD NOTES · NO.08</span>
+          <span class="coord">66°33′N · ARCTIC CIRCLE</span>
+        </div>
+
+        <div class="gate-hero">
+          <p class="gate-kicker">当太阳消失数周，眼睛如何自己“换装备”？</p>
+          <h1 class="gate-title">冬日“眼”技</h1>
+          <p class="gate-subtitle">北极驯鹿随季节变色的光学奇迹</p>
+
+          <div class="gate-eye-preview">
+            <div class="eye-chip summer">
+              <img src="assets/eye-summer.jpg" alt="夏季金绿色驯鹿眼" />
+              <span>夏 · 金绿</span>
+            </div>
+            <div class="eye-arrow" aria-hidden="true">⇄</div>
+            <div class="eye-chip winter">
+              <img src="assets/eye-winter.jpg" alt="冬季深蓝色驯鹿眼" />
+              <span>冬 · 深蓝</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gate-footer">
+          <button class="enter-btn" id="enterGate" type="button">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="enter-text">点击进入 · 揭秘冬日眼技</span>
+          </button>
+          <span class="tap-hint">TAP TO ENTER · 推荐开启声音体验</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 2: MAIN PAGINATED H5 (6 FULL-SCREEN SLIDES)
+    ====================================================== -->
+    <main class="view" id="view-home" aria-label="极地科普主叙事">
+      <div class="pages" id="pages">
+
+        <!-- PAGE 1: HERO HOOK -->
+        <article class="page active" data-page="1" aria-label="第1页：序幕">
+          <div class="page-body page-hero-body">
+            <div class="hero-media">
+              <img src="assets/cover-reindeer.jpg" alt="北极雪原上的驯鹿" />
+              <div class="hero-mask"></div>
+              <div class="hero-badge-row">
+                <span class="chip-live"><i class="dot"></i> 南国极地问题研究中心 · 极地科普</span>
+              </div>
+            </div>
+
+            <div class="hero-text">
+              <p class="eyebrow">POLAR FIELD NOTES · 01 / PROLOGUE</p>
+              <h2 class="brush-h1">生物学有时<br />宛如一场魔法</h2>
+              <p class="lead">
+                当北极入冬、日照彻底消失，驯鹿的眼睛会发生肉眼可见的颜色变化——夏季泛着<strong>金绿或棕色调光泽</strong>，冬季则换上<strong>深邃浓郁的蓝色</strong>。
+              </p>
+              <p class="lead-sub">
+                这绝非单纯的外观装点，而是生命在数月无光的极夜里演化出的生存绝技。
+              </p>
+
+              <div class="quick-tags">
+                <button class="tag-btn" type="button" data-goto-page="2">
+                  <span class="tag-ico">🌌</span> 极夜蓝光滤镜
+                </button>
+                <button class="tag-btn" type="button" data-goto-page="3">
+                  <span class="tag-ico">👁️</span> 互动变眼实验室
+                </button>
+                <button class="tag-btn" type="button" data-goto-page="4">
+                  <span class="tag-ico">🔦</span> 千倍夜视对比
+                </button>
+                <button class="tag-btn accent" type="button" data-route="#/reindeer">
+                  <span class="tag-ico">📖</span> 驯鹿完整档案 ↗
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 2: POLAR NIGHT & OZONE BLUE LIGHT FILTER -->
+        <article class="page" data-page="2" aria-label="第2页：数月无光的北极寒冬">
+          <div class="page-body">
+            <header class="sec-head">
+              <span class="sec-tag">01 / POLAR NIGHT</span>
+              <h2 class="brush-h2">数月无光的北极寒冬</h2>
+              <p class="sec-desc">连续数周不见太阳，为何极夜天地被微弱蓝光笼罩？</p>
+            </header>
+
+            <!-- Interactive Ozone Filter Visualizer -->
+            <div class="glass-panel ozone-lab" id="ozoneLab">
+              <div class="panel-top">
+                <span class="panel-label">大气臭氧层“天然滤镜”模拟</span>
+                <div class="seg-switch" role="tablist" aria-label="极昼极夜切换">
+                  <button class="seg-btn" type="button" data-sky="summer" role="tab" aria-selected="false">☀️ 夏季极昼</button>
+                  <button class="seg-btn active" type="button" data-sky="winter" role="tab" aria-selected="true">🌌 冬季极夜</button>
+                </div>
+              </div>
+
+              <div class="ozone-stage" id="ozoneStage" data-sky="winter">
+                <svg class="ozone-svg" viewBox="0 0 360 190" role="img" aria-label="太阳光穿过臭氧层的光谱滤镜示意图">
+                  <defs>
+                    <linearGradient id="skyWinter" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#051328" />
+                      <stop offset="65%" stop-color="#0b2f5c" />
+                      <stop offset="100%" stop-color="#194d8c" />
+                    </linearGradient>
+                    <linearGradient id="skySummer" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1b5c8c" />
+                      <stop offset="60%" stop-color="#69a8c9" />
+                      <stop offset="100%" stop-color="#f2d388" />
+                    </linearGradient>
+                    <linearGradient id="ozoneBand" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="rgba(114,224,255,0.08)" />
+                      <stop offset="50%" stop-color="rgba(114,224,255,0.32)" />
+                      <stop offset="100%" stop-color="rgba(114,224,255,0.08)" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Sky Backdrop -->
+                  <rect class="sky-rect-winter" x="0" y="0" width="360" height="190" fill="url(#skyWinter)" />
+                  <rect class="sky-rect-summer" x="0" y="0" width="360" height="190" fill="url(#skySummer)" />
+
+                  <!-- Ozone Layer Band -->
+                  <path d="M0 78 Q180 56 360 78 L360 102 Q180 80 0 102 Z" fill="url(#ozoneBand)" />
+                  <text x="14" y="90" text-anchor="start" fill="#a8e8ff" font-size="9.5" font-weight="600" letter-spacing="0.8">臭氧层（天然滤镜）</text>
+
+                  <!-- Sun (shifts vertically via CSS) -->
+                  <g class="sun-group">
+                    <circle cx="52" cy="145" r="24" fill="rgba(255,204,102,0.22)" />
+                    <circle cx="52" cy="145" r="13" fill="#ffd275" />
+                  </g>
+                  <!-- Fixed-position Sun Labels (never clipped by sun-group transform) -->
+                  <text x="52" y="175" text-anchor="middle" fill="#ffd991" font-size="9" class="sun-label-winter">地平线之下</text>
+                  <text x="52" y="22" text-anchor="middle" fill="#fff3cc" font-size="9.5" font-weight="600" class="sun-label-summer">极昼高悬</text>
+
+                  <!-- Spectrum Rays -->
+                  <!-- Absorbed in Winter: Green, Yellow, Orange -->
+                  <g class="rays-absorbed">
+                    <line x1="72" y1="138" x2="176" y2="85" stroke="#ff914d" stroke-width="2.5" stroke-dasharray="5 3" />
+                    <line x1="75" y1="142" x2="184" y2="89" stroke="#ffd95a" stroke-width="2.5" stroke-dasharray="5 3" />
+                    <line x1="78" y1="146" x2="192" y2="93" stroke="#62d982" stroke-width="2.5" stroke-dasharray="5 3" />
+                    <!-- Clean absorption stop bar & pill label (zero overlap) -->
+                    <line x1="184" y1="84" x2="212" y2="54" stroke="rgba(255,155,125,0.75)" stroke-width="1.2" stroke-dasharray="2 2" />
+                    <rect x="208" y="34" width="136" height="22" rx="11" fill="rgba(194,65,48,0.88)" stroke="rgba(255,184,153,0.65)" stroke-width="1" />
+                    <text x="276" y="49" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="600">✕ 绿·黄·橙光被臭氧吸收</text>
+                  </g>
+
+                  <!-- Surviving Blue Ray in Winter -->
+                  <g class="rays-blue">
+                    <path d="M70 135 Q165 88 295 148" fill="none" stroke="#45b6ff" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M70 135 Q165 88 295 148" fill="none" stroke="#bceeff" stroke-width="1.4" stroke-dasharray="6 6" class="ray-flow" />
+                    <text x="256" y="116" fill="#7ce0ff" font-size="10" font-weight="700">微弱蓝光穿透 →</text>
+                  </g>
+
+                  <!-- Summer Full Spectrum Rays -->
+                  <g class="rays-summer">
+                    <line x1="72" y1="50" x2="296" y2="144" stroke="#ffe58f" stroke-width="3" />
+                    <line x1="75" y1="56" x2="288" y2="149" stroke="#7fe39b" stroke-width="2.5" />
+                    <line x1="78" y1="62" x2="280" y2="153" stroke="#6ecbff" stroke-width="2" />
+                    <rect x="210" y="34" width="134" height="22" rx="11" fill="rgba(20,62,92,0.82)" stroke="rgba(255,230,143,0.72)" stroke-width="1" />
+                    <text x="277" y="49" text-anchor="middle" fill="#fff7d6" font-size="9.5" font-weight="600">☀ 全光谱强光直达雪原</text>
+                  </g>
+
+                  <!-- Snowy Tundra Horizon -->
+                  <path d="M0 156 Q90 142 185 154 T360 146 L360 190 L0 190 Z" fill="#0d263b" />
+                  <path d="M0 162 Q100 152 210 160 T360 156 L360 190 L0 190 Z" fill="#d9ecff" opacity="0.22" />
+                  <!-- Minimal Reindeer Silhouette -->
+                  <g transform="translate(292,130) scale(0.75)" fill="#e8f6ff">
+                    <ellipse cx="14" cy="20" rx="11" ry="6" />
+                    <rect x="6" y="23" width="2.5" height="12" rx="1" />
+                    <rect x="19" y="23" width="2.5" height="12" rx="1" />
+                    <path d="M22 18 L28 11 L33 12 L29 18 Z" />
+                    <path d="M27 11 L24 3 M26 7 L21 5 M29 11 L33 4 M31 7 L36 6" stroke="#e8f6ff" stroke-width="1.5" stroke-linecap="round" />
+                  </g>
+                </svg>
+
+                <div class="ozone-caption" id="ozoneCaption">
+                  <strong>冬季极夜蓝光：</strong>太阳躲在地平线下，臭氧层吸收绿、黄、橙光后，微弱<strong>蓝光</strong>成为唯一穿透的光线，占驯鹿冬季白昼的 <strong>1/3</strong>。
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Survival Challenges in Paper Cards -->
+            <div class="paper-grid-3">
+              <div class="paper-card mini tilt">
+                <span class="tape"></span>
+                <div class="mini-num">01</div>
+                <h3>扒雪觅地衣</h3>
+                <p>在昏暗积雪下精准搜寻过冬口粮</p>
+              </div>
+              <div class="paper-card mini tilt">
+                <span class="tape"></span>
+                <div class="mini-num">02</div>
+                <h3>完成迁徙</h3>
+                <p>穿越冰封苔原寻找庇护与草场</p>
+              </div>
+              <div class="paper-card mini tilt">
+                <span class="tape"></span>
+                <div class="mini-num">03</div>
+                <h3>提防狼群</h3>
+                <p>在漆黑雪地警觉狼群突袭</p>
+              </div>
+            </div>
+
+            <button class="inline-detail-btn" type="button" data-route="#/polar-night">
+              延伸阅读：为什么极昼与极夜只发生在极圈？ ↗
+            </button>
+          </div>
+        </article>
+
+        <!-- PAGE 3: INTERACTIVE TAPETUM LUCIDUM & COLLAGEN SIMULATOR -->
+        <article class="page" data-page="3" aria-label="第3页：随季变色的微观机制">
+          <div class="page-body">
+            <header class="sec-head">
+              <span class="sec-tag">02 / MECHANISM · 交互实验</span>
+              <h2 class="brush-h2">给眼睛“换轮胎”</h2>
+              <p class="sec-desc">拖动下方季节滑块，亲眼见证驯鹿眼底的物理结构奇迹</p>
+            </header>
+
+            <!-- Interactive Season Slider Lab -->
+            <div class="glass-panel eye-lab" id="eyeLab">
+              <!-- Live Blended Eye Macro + Collagen Canvas -->
+              <div class="lab-visual-row">
+                <div class="eye-photo-frame" id="eyePhotoFrame">
+                  <img src="assets/eye-summer.jpg" alt="驯鹿夏季金绿色眼睛" class="eye-layer summer-layer" />
+                  <img src="assets/eye-winter.jpg" alt="驯鹿冬季深蓝色眼睛" class="eye-layer winter-layer" id="eyeWinterLayer" />
+                  <div class="eye-hud-tag" id="eyeSeasonTag">冬季极夜 · 深蓝</div>
+                </div>
+
+                <div class="collagen-frame">
+                  <canvas id="collagenCanvas" width="180" height="168" aria-label="反光膜I型胶原纤维压缩与反射波长动态模拟"></canvas>
+                  <div class="collagen-hud">I 型胶原纤维横截面</div>
+                </div>
+              </div>
+
+              <!-- Slider Controls -->
+              <div class="season-slider-wrap">
+                <div class="slider-labels">
+                  <button type="button" class="preset-btn" data-season-val="0">☀️ 夏季极昼</button>
+                  <span class="season-readout" id="seasonReadout">12月 · 极夜深冬</span>
+                  <button type="button" class="preset-btn active" data-season-val="100">❄️ 冬季极夜</button>
+                </div>
+                <input type="range" id="seasonSlider" class="season-slider" min="0" max="100" value="100" aria-label="切换北极季节从夏季极昼到冬季极夜" />
+              </div>
+
+              <!-- 4 Live Telemetry Readouts -->
+              <div class="telemetry-grid">
+                <div class="tele-item">
+                  <span class="tele-k">瞳孔状态</span>
+                  <strong class="tele-v" id="telePupil">持续放大</strong>
+                </div>
+                <div class="tele-item">
+                  <span class="tele-k">眼内压力</span>
+                  <strong class="tele-v" id="telePressure">显著升高</strong>
+                </div>
+                <div class="tele-item">
+                  <span class="tele-k">胶原纤维间距</span>
+                  <strong class="tele-v" id="teleSpacing">紧密压缩</strong>
+                </div>
+                <div class="tele-item">
+                  <span class="tele-k">主导反射光</span>
+                  <strong class="tele-v" id="teleColor">深蓝光 (~450nm)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Myth-Buster Flip Card -->
+            <div class="flip-wrap" id="mythCard" tabindex="0" role="button" aria-pressed="false" aria-label="误区揭秘翻卡：变色的是虹膜吗？">
+              <div class="flip-inner">
+                <div class="flip-face flip-front paper-card">
+                  <span class="tape"></span>
+                  <div class="myth-badge">常见误区 · 点击翻转揭秘 ↻</div>
+                  <h3>驯鹿变色是因为“虹膜”里的色素改变了吗？</h3>
+                  <p>许多人第一反应是虹膜变色——其实真相藏在眼球更深处！点击卡片揭晓科学答案。</p>
+                </div>
+                <div class="flip-face flip-back paper-card">
+                  <span class="tape"></span>
+                  <div class="myth-badge truth">科学真相 · 结构色而非色素 ✓</div>
+                  <h3>变色核心是眼底“反光膜（Tapetum Lucidum）”</h3>
+                  <p>它像一面内置镜子，把未被视网膜捕捉的光线反射回去让感光细胞<strong>二次接收</strong>（猫咪暗处眼睛发光同理）。冬季眼压升高压缩 <strong>I 型胶原纤维</strong>，改变反射波长，并非色素改变！</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 4: 1000x NIGHT VISION COMPARISON LAB -->
+        <article class="page" data-page="4" aria-label="第4页：夜视升级与进化取舍">
+          <div class="page-body">
+            <header class="sec-head">
+              <span class="sec-tag">03 / DATA &amp; VISION · 视野对比</span>
+              <h2 class="brush-h2">冬眼变蓝，夜视升级</h2>
+              <p class="sec-desc">左右拖动对比线或切换模式，体验“千倍感光 vs 轻度模糊”的进化取舍</p>
+            </header>
+
+            <!-- 3 KPI Strip -->
+            <div class="stats-strip">
+              <div class="stat-box">
+                <div class="stat-num" data-target="1000×">1000×</div>
+                <div class="stat-label">极夜感光能力提升</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-target="1 / 3">1 / 3</div>
+                <div class="stat-label">冬季蓝光白昼占比</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-target="100%">100%</div>
+                <div class="stat-label">春季光照恢复可逆</div>
+              </div>
+            </div>
+
+            <!-- Interactive Split-Curtain Vision Comparator -->
+            <div class="glass-panel vision-lab" id="visionLab">
+              <div class="panel-top">
+                <span class="panel-label">极夜视野对比</span>
+                <div class="seg-switch" role="tablist" aria-label="视角切换">
+                  <button class="seg-btn active" type="button" data-vision="split">⇄ 对比</button>
+                  <button class="seg-btn" type="button" data-vision="human">人类视角</button>
+                  <button class="seg-btn" type="button" data-vision="reindeer">驯鹿冬眼</button>
+                </div>
+              </div>
+
+              <div class="vision-stage" id="visionStage">
+                <!-- Base Layer: Reindeer 1000x Blue Night Vision (brighter, blue-enhanced, subtle blur) -->
+                <div class="vision-layer vision-reindeer">
+                  <img src="assets/arctic-scene.jpg" alt="驯鹿冬季蓝眼视角下的极夜雪原" />
+                  <span class="v-badge right">驯鹿冬眼 · ×1000</span>
+
+                  <!-- Interactive Hotspots visible in Reindeer vision -->
+                  <button type="button" class="hotspot hs-lichen" data-spot="lichen" aria-label="查看雪下地衣">
+                    <span class="hs-ping"></span>
+                    <span class="hs-label">🌿 雪下地衣</span>
+                  </button>
+                  <button type="button" class="hotspot hs-wolf" data-spot="wolf" aria-label="查看雪坡北极狼">
+                    <span class="hs-ping warn"></span>
+                    <span class="hs-label">⚠️ 雪坡异动（狼）</span>
+                  </button>
+                </div>
+
+                <!-- Overlay Clipped Layer: Human Polar Night Vision (very dark) -->
+                <div class="vision-layer vision-human" id="visionHumanLayer">
+                  <img src="assets/arctic-scene.jpg" alt="人类在北极极夜中近乎漆黑的视野" />
+                  <span class="v-badge left">人类极夜视角</span>
+                </div>
+
+                <!-- Draggable Divider -->
+                <div class="vision-divider" id="visionDivider" role="slider" aria-label="拖动对比人类与驯鹿视角" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+                  <div class="divider-handle">⇄</div>
+                </div>
+              </div>
+
+              <div class="spot-toast" id="spotToast">
+                👆 左右拖动中线，或点击画面中的<strong>🌿地衣 / ⚠️北极狼</strong>标靶，感受驯鹿为何宁愿“视力变模糊”也要换取千倍亮度。
+              </div>
+
+              <!-- Evolution Trade-off Bar Chart -->
+              <div class="tradeoff-panel">
+                <div class="trade-row">
+                  <span class="trade-name">感光灵敏度</span>
+                  <div class="trade-track">
+                    <div class="trade-fill blue" style="width: 96%;">×1000 极夜高敏</div>
+                  </div>
+                </div>
+                <div class="trade-row">
+                  <span class="trade-name">成像清晰度</span>
+                  <div class="trade-track">
+                    <div class="trade-fill warm" style="width: 56%;">如隔薄雾 · 主动让渡</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="paper-card compact tilt">
+              <span class="tape"></span>
+              <p>
+                <strong>进化的精妙取舍：</strong>在极夜里，看清毛发细节远不如第一时间察觉雪地异动、躲避天敌重要。等到春天日照回归，驯鹿的眼睛会毫无痕迹地变回金绿色，与季节完美同步。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 5: UNIQUE IN THE ANIMAL KINGDOM & ARCTIC NEIGHBORS -->
+        <article class="page" data-page="5" aria-label="第5页：动物界独一份的生存技能">
+          <div class="page-body">
+            <header class="sec-head">
+              <span class="sec-tag">04 / ARCTIC NEIGHBORS</span>
+              <h2 class="brush-h2">动物界独一份的技能</h2>
+              <p class="sec-desc">北极动物各显换装神通，但截至目前，只有驯鹿会如此彻底地按季改造视觉系统</p>
+            </header>
+
+            <!-- Horizontal Scroll-Snap Gallery -->
+            <div class="rail-hint">← 左右滑动图鉴 · 点击卡片查看深度档案 →</div>
+            <div class="animal-rail" id="animalRail">
+              <button class="animal-card featured tilt" type="button" data-route="#/reindeer">
+                <div class="card-photo">
+                  <img src="assets/cover-reindeer.jpg" alt="北极驯鹿" />
+                  <span class="card-flag crimson">重点专题 · 独一份</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-latin">RANGIFER TARANDUS</div>
+                  <h3>北极驯鹿</h3>
+                  <p>唯一被证实按季节重构眼底反光膜的哺乳动物，兼具双层厚毛与月牙形防滑蹄。</p>
+                  <span class="card-cta">点击进入专题档案 →</span>
+                </div>
+              </button>
+
+              <button class="animal-card tilt" type="button" data-route="#/species/fox">
+                <div class="card-photo">
+                  <img src="assets/polar-fox.jpg" alt="北极狐" />
+                  <span class="card-flag">换毛伪装</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-latin">VULPES LAGOPUS</div>
+                  <h3>北极狐</h3>
+                  <p>夏季灰褐、冬季纯白，借由季节性换毛隐身于冰原，但不改变眼睛反光膜结构。</p>
+                  <span class="card-cta">查看极地档案 →</span>
+                </div>
+              </button>
+
+              <button class="animal-card tilt" type="button" data-route="#/species/hare">
+                <div class="card-photo">
+                  <img src="assets/polar-hare.jpg" alt="北极兔（雪兔）" />
+                  <span class="card-flag">换毛伪装</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-latin">LEPUS ARCTICUS</div>
+                  <h3>雪兔 / 北极兔</h3>
+                  <p>靠一身雪白冬毛和黑耳尖融入雪坡，是北极经典的体表伪装生存范本。</p>
+                  <span class="card-cta">查看极地档案 →</span>
+                </div>
+              </button>
+
+              <button class="animal-card tilt" type="button" data-route="#/species/ptarmigan">
+                <div class="card-photo">
+                  <img src="assets/polar-ptarmigan.jpg" alt="岩雷鸟" />
+                  <span class="card-flag">换羽隐身</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-latin">LAGOPUS MUTA</div>
+                  <h3>岩雷鸟</h3>
+                  <p>一年多次更换羽毛色斑，从夏日苔原斑驳棕变成冬日纯白，与雪岩融为一体。</p>
+                  <span class="card-cta">查看极地档案 →</span>
+                </div>
+              </button>
+
+              <button class="animal-card tilt" type="button" data-route="#/species/wolf">
+                <div class="card-photo">
+                  <img src="assets/polar-wolf.jpg" alt="北极狼" />
+                  <span class="card-flag warn">极夜天敌</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-latin">CANIS LUPUS ARCTOS</div>
+                  <h3>北极狼</h3>
+                  <p>白毛与极夜雪原浑然一体，正是它迫使驯鹿演化出识别雪地异动的蓝眼绝技。</p>
+                  <span class="card-cta">查看极地档案 →</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Comparison Summary Table Card -->
+            <div class="paper-card compare-card tilt">
+              <span class="tape"></span>
+              <h4>北极冬季适应策略对比</h4>
+              <div class="cmp-row"><span>雪兔 / 北极狐</span><strong>体表毛色伪装</strong></div>
+              <div class="cmp-row"><span>岩雷鸟</span><strong>季节羽毛变色</strong></div>
+              <div class="cmp-row highlight"><span>北极驯鹿 ★</span><strong>眼睛反光膜结构重构 + 毛蹄齐备</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 6: BIONICS, QUIZ STAMP & SOURCE ATTRIBUTION -->
+        <article class="page" data-page="6" aria-label="第6页：仿生启示与尾声">
+          <div class="page-body">
+            <header class="sec-head">
+              <span class="sec-tag">05 / EPILOGUE · 启示与检验</span>
+              <h2 class="brush-h2">生命的无限可能</h2>
+              <p class="sec-desc">从极夜苔原到仿生科学，测测你记住了多少冬日“眼”技</p>
+            </header>
+
+            <!-- Interactive 3-Question Mini Quiz -->
+            <div class="glass-panel quiz-box" id="quizBox">
+              <div class="panel-top">
+                <span class="panel-label">极地“眼”技快问快答</span>
+                <span class="quiz-progress" id="quizProgress">0 / 3</span>
+              </div>
+              <div id="quizContent"></div>
+              <div class="stamp-reward hidden" id="stampReward">
+                <div class="stamp-seal">
+                  <span>ARCTIC OPTICS</span>
+                  <strong>极地光学观察员</strong>
+                  <em>POLAR FIELD NOTES</em>
+                </div>
+                <p>恭喜解锁印章！你已掌握北极驯鹿的冬日“眼”技奥秘。</p>
+              </div>
+            </div>
+
+            <!-- Bionics Quote Card -->
+            <div class="paper-card quote-card tilt">
+              <span class="tape"></span>
+              <div class="quote-eyebrow">科学延伸 · 仿生夜视思考</div>
+              <blockquote>
+                “驯鹿反光膜的结构调整原理，能否成为人类研究‘改善夜视能力’的关键？从双层厚毛、月牙形防滑蹄子到随季变色的眼睛，每一处生物特征的改变都藏着深层的生存逻辑。”
+              </blockquote>
+            </div>
+
+            <!-- Verbatim Attribution Card -->
+            <div class="source-card">
+              <div class="source-eyebrow">科普原文来源 · ATTRIBUTION</div>
+              <h4>【极地科普】北极驯鹿的冬日“眼”技：为生存而发生季节变化</h4>
+              <p class="source-meta">
+                公众号：南国极地问题研究中心 · 发布于 2026年3月13日<br />
+                文字翻译：苏紫珊、陈俊好 · 编辑：陈俊好 · 新闻来源：西班牙 blanquivioletas 网站
+              </p>
+              <div class="source-actions">
+                <a class="btn-primary-link" href="https://mp.weixin.qq.com/s?__biz=Mzg3ODcwNDM5Ng==&mid=2247497259&idx=1&sn=f5a9207c9ec8c44856f10c881eafa26f&scene=19#wechat_redirect" target="_blank" rel="noopener noreferrer">
+                  阅读公众号原文 ↗
+                </a>
+                <button class="btn-outline" id="restartBtn" type="button">重新浏览 ↺</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fixed Bottom Pagination Bar -->
+      <nav class="page-nav" id="pageNav" aria-label="页面导航">
+        <button class="nav-btn" id="prevPage" type="button">← 上一页</button>
+        <div class="nav-center">
+          <span class="page-counter" id="pageCounter">01 / 06</span>
+          <div class="page-dots" id="pageDots" role="tablist" aria-label="页面进度"></div>
+        </div>
+        <button class="nav-btn primary" id="nextPage" type="button">下一页 ↓</button>
+      </nav>
+    </main>
+
+    <!-- =====================================================
+         VIEW 3: FEATURED REINDEER SPECIAL REPORT (#/reindeer)
+    ====================================================== -->
+    <section class="view detail-view" id="view-reindeer" aria-label="北极驯鹿专题档案">
+      <div class="detail-hero">
+        <img src="assets/cover-reindeer.jpg" alt="北极驯鹿专题封面" />
+        <div class="detail-hero-mask"></div>
+        <div class="detail-hero-text">
+          <span class="eyebrow">SPECIAL REPORT · 重点专题</span>
+          <h2 class="brush-h1">北极驯鹿</h2>
+          <p class="detail-latin">RANGIFER TARANDUS</p>
+          <p class="detail-lead">唯一被证实按季节彻底重构眼底反光膜的哺乳动物，极夜雪原的光学大师。</p>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <div class="kpi-grid">
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">金绿 → 深蓝</div><div class="kpi-lab">反光膜季节变色</div></div>
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">×1000</div><div class="kpi-lab">冬季感光亮度提升</div></div>
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">1 / 3</div><div class="kpi-lab">蓝光占冬季白昼</div></div>
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">I 型胶原</div><div class="kpi-lab">眼压压缩核心纤维</div></div>
+        </div>
+
+        <button class="sound-btn" type="button" data-sound="reindeer">
+          <span class="sound-icon">🔊</span>
+          <span class="sound-txt">聆听北极驯鹿与雪原踏步声景</span>
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+
+        <!-- Side-by-side Macro Comparison Card -->
+        <div class="glass-panel detail-compare">
+          <div class="panel-label">夏冬眼色实拍对照</div>
+          <div class="eye-pair">
+            <figure>
+              <img src="assets/eye-summer.jpg" alt="夏季金绿色驯鹿眼" />
+              <figcaption><strong>夏季 · 金绿色</strong><span>瞳孔收缩 · 眼压降低 · 纤维舒展</span></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/eye-winter.jpg" alt="冬季深蓝色驯鹿眼" />
+              <figcaption><strong>冬季 · 深蓝色</strong><span>瞳孔放大 · 眼压升高 · 纤维紧缩</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <span class="ch-num">01</span>
+          <h3>为什么北极的冬天是蓝色的？</h3>
+          <p>北极极夜并非绝对的漆黑，当太阳长期停留在海平线下时，大气中的<strong>臭氧层</strong>像一面巨大的天然滤镜，吸收掉绿、黄、橙等较长波段的光线，只留下微弱的蓝光穿透大气洒向雪原。这种蓝色暮光占据了驯鹿冬季白昼的三分之一。</p>
+        </div>
+
+        <div class="chapter">
+          <span class="ch-num">02</span>
+          <h3>像给眼睛“换轮胎”：I 型胶原纤维的物理魔法</h3>
+          <p>驯鹿变色的部位并不是虹膜，而是位于视网膜后方的<strong>反光膜（Tapetum Lucidum）</strong>。它富含整齐排列的 <strong>I 型胶原纤维</strong>。入冬后极夜昏暗，驯鹿瞳孔持续扩张引起眼内压力上升，挤压胶原纤维使其间距变小，从而精准反射环境中主导的蓝光；等到夏季极昼强光来临，眼压回落、纤维自然舒展，眼色又恢复为金绿色。</p>
+        </div>
+
+        <div class="chapter">
+          <span class="ch-num">03</span>
+          <h3>牺牲清晰度，换取千倍感光灵敏度</h3>
+          <p>蓝色反光膜将驯鹿的感光能力提升上千倍，让雪原亮度达到人类视觉的千倍之多。代价是成像变得有些模糊，宛如隔着一层薄雾——但在极寒极夜中，能够提前察觉雪地上的狼群异动、在厚雪下扒找地衣，远比看清细枝末节更具生死价值。</p>
+        </div>
+
+        <div class="chapter">
+          <span class="ch-num">04</span>
+          <h3>全身武装：不止有一双神奇的眼睛</h3>
+          <p>除了随季节变色且春季完全可逆的眼睛，驯鹿还拥有中空保暖的<strong>双层厚毛</strong>，以及能随季节软硬变化、宛如雪铲与防滑钉的<strong>月牙形防滑蹄子</strong>，既能稳步穿越冰面，也能轻松扒开积雪觅食地衣。</p>
+        </div>
+
+        <div class="note-box">
+          <strong>仿生学延伸思考：</strong>驯鹿反光膜依靠物理间距而非色素改变光学响应的机制，正启发科研人员探索低光环境下人类夜视增强与光学材料调节的新方向。
+        </div>
+
+        <div class="detail-footer-actions">
+          <button class="back-to-btn" type="button" data-goto-home="5">← 返回极地邻居图鉴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 4: POLAR DAY & NIGHT DEEP-DIVE (#/polar-night)
+    ====================================================== -->
+    <section class="view detail-view" id="view-polar-night" aria-label="极昼与极夜科普详解">
+      <div class="detail-hero">
+        <img src="assets/arctic-scene.jpg" alt="北极极夜雪原" />
+        <div class="detail-hero-mask"></div>
+        <div class="detail-hero-text">
+          <span class="eyebrow">ARCTIC GEOGRAPHY · 极地光环境</span>
+          <h2 class="brush-h1">极昼与极夜</h2>
+          <p class="detail-latin">POLAR DAY &amp; POLAR NIGHT</p>
+          <p class="detail-lead">23.5° 的黄赤交角，造就了地球两端最极端的光照节律。</p>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <div class="kpi-grid">
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">66.5°N</div><div class="kpi-lab">北极圈纬度线</div></div>
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">23.5°</div><div class="kpi-lab">地球自转轴倾角</div></div>
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">数周无日</div><div class="kpi-lab">冬季极夜持续期</div></div>
+          <div class="paper-card kpi tilt"><span class="tape"></span><div class="kpi-val">蓝光主导</div><div class="kpi-lab">臭氧层滤波效应</div></div>
+        </div>
+
+        <div class="chapter">
+          <span class="ch-num">01</span>
+          <h3>为什么北极冬季会出现数周蓝光暮色？</h3>
+          <p>当太阳位于地平线以下但角度不太深时（民用/航海暮光区间），阳光仍需斜穿极其厚重的大气层。路径越长，臭氧层对绿、黄、橙光波段的吸收越充分，最终只有短波蓝光散射并抵达北极地面。</p>
+        </div>
+
+        <div class="chapter">
+          <span class="ch-num">02</span>
+          <h3>光照剧变如何驱动生物节律？</h3>
+          <p>温带动物习惯 24 小时明暗交替，而北极圈内的动物必须在“全天强光”与“数周昏暗蓝光”两种极端光环境中切换。驯鹿正是凭借眼内反光膜的可逆结构调节，在这两种光路况之间无缝切换。</p>
+        </div>
+
+        <div class="detail-footer-actions">
+          <button class="back-to-btn" type="button" data-goto-home="2">← 返回第 2 页：极夜蓝光滤镜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 5: DYNAMIC ARCTIC SPECIES DETAIL (#/species/:slug)
+    ====================================================== -->
+    <section class="view detail-view" id="view-species" aria-label="极地居民档案">
+      <div class="detail-hero">
+        <img id="spHeroImg" src="assets/polar-fox.jpg" alt="" />
+        <div class="detail-hero-mask"></div>
+        <div class="detail-hero-text">
+          <span class="eyebrow" id="spEyebrow">ARCTIC NEIGHBOR · 极地邻居</span>
+          <h2 class="brush-h1" id="spName">北极狐</h2>
+          <p class="detail-latin" id="spLatin">VULPES LAGOPUS</p>
+          <p class="detail-lead" id="spLead"></p>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <div class="kpi-grid" id="spKpis"></div>
+
+        <button class="sound-btn" id="spSoundBtn" type="button" data-sound="fox">
+          <span class="sound-icon">🔊</span>
+          <span class="sound-txt" id="spSoundTxt">聆听极地声景</span>
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+
+        <div id="spChapters"></div>
+
+        <div class="note-box" id="spNote"></div>
+
+        <div class="detail-footer-actions">
+          <button class="back-to-btn" type="button" data-goto-home="5">← 返回极地邻居图鉴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Bottom Return Pill for Detail Views (anchored to .app, never drifts on scroll) -->
+    <button class="fab hidden" id="globalFab" type="button" data-goto-home="5">← 返回极地首页</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
